@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Arandelas planas Pernotek</title>
+  <desc id="desc">Montón de arandelas planas metálicas para uso industrial.</desc>
+  <defs>
+    <radialGradient id="bg" cx=".45" cy=".35" r=".8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e1e1e1"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#fbfbfb"/>
+      <stop offset=".45" stop-color="#858585"/>
+      <stop offset=".78" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#6c6c6c"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#666" flood-opacity=".38"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <text x="600" y="105" text-anchor="middle" font-family="Impact, Bahnschrift, Arial Black" font-size="78" fill="#191919">ARANDELAS PLANAS</text>
+  <g transform="translate(120 145)" filter="url(#shadow)">
+    <g fill="none" stroke="url(#metal)" stroke-width="34">
+      <circle cx="160" cy="180" r="58"/><circle cx="260" cy="190" r="64"/><circle cx="360" cy="160" r="54"/><circle cx="470" cy="195" r="66"/>
+      <circle cx="575" cy="168" r="56"/><circle cx="690" cy="198" r="62"/><circle cx="790" cy="172" r="58"/><circle cx="905" cy="210" r="66"/>
+      <circle cx="210" cy="300" r="62"/><circle cx="325" cy="305" r="58"/><circle cx="430" cy="292" r="64"/><circle cx="540" cy="314" r="56"/>
+      <circle cx="650" cy="298" r="66"/><circle cx="760" cy="320" r="58"/><circle cx="870" cy="302" r="62"/>
+      <circle cx="135" cy="420" r="56"/><circle cx="250" cy="430" r="70"/><circle cx="375" cy="415" r="60"/><circle cx="490" cy="438" r="64"/>
+      <circle cx="610" cy="420" r="58"/><circle cx="725" cy="445" r="68"/><circle cx="845" cy="420" r="60"/><circle cx="955" cy="445" r="58"/>
+      <circle cx="300" cy="540" r="62"/><circle cx="420" cy="535" r="58"/><circle cx="535" cy="552" r="68"/><circle cx="665" cy="535" r="60"/><circle cx="790" cy="548" r="66"/>
+    </g>
+    <g fill="none" stroke="#f7f7f7" stroke-width="5" opacity=".72">
+      <circle cx="160" cy="180" r="58"/><circle cx="260" cy="190" r="64"/><circle cx="360" cy="160" r="54"/><circle cx="470" cy="195" r="66"/>
+      <circle cx="575" cy="168" r="56"/><circle cx="690" cy="198" r="62"/><circle cx="790" cy="172" r="58"/><circle cx="905" cy="210" r="66"/>
+      <circle cx="210" cy="300" r="62"/><circle cx="325" cy="305" r="58"/><circle cx="430" cy="292" r="64"/><circle cx="540" cy="314" r="56"/>
+      <circle cx="650" cy="298" r="66"/><circle cx="760" cy="320" r="58"/><circle cx="870" cy="302" r="62"/>
+      <circle cx="135" cy="420" r="56"/><circle cx="250" cy="430" r="70"/><circle cx="375" cy="415" r="60"/><circle cx="490" cy="438" r="64"/>
+      <circle cx="610" cy="420" r="58"/><circle cx="725" cy="445" r="68"/><circle cx="845" cy="420" r="60"/><circle cx="955" cy="445" r="58"/>
+      <circle cx="300" cy="540" r="62"/><circle cx="420" cy="535" r="58"/><circle cx="535" cy="552" r="68"/><circle cx="665" cy="535" r="60"/><circle cx="790" cy="548" r="66"/>
+    </g>
+  </g>
+</svg>

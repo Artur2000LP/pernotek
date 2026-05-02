@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Tipos de tuercas Pernotek</title>
+  <desc id="desc">Infografía de tuercas: almenada, ciega, autoblocante, moleteada, hexagonal, cuadrada, mariposa y ranurada.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#8c8c8c"/>
+      <stop offset=".74" stop-color="#f5f5f5"/>
+      <stop offset="1" stop-color="#5b5b5b"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" fill="#ececec"/>
+  <path d="M0 0h1200v820H0Z" fill="#f7f7f7"/>
+  <g opacity=".09" stroke="#111" stroke-width="18" fill="none">
+    <circle cx="220" cy="160" r="90"/>
+    <circle cx="760" cy="350" r="155"/>
+    <circle cx="1030" cy="110" r="70"/>
+  </g>
+  <text x="600" y="100" text-anchor="middle" font-family="Impact, Bahnschrift, Arial Black" font-size="84" letter-spacing="8" fill="#111">TIPOS DE TUERCAS</text>
+  <g font-family="Bahnschrift, Arial" font-weight="900" text-anchor="middle">
+    <g transform="translate(150 220)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M0-46 40-23v46L0 46-40 23v-46Z" fill="url(#metal)" stroke="#444" stroke-width="6"/>
+      <circle cx="0" cy="0" r="20" fill="#fff" stroke="#333" stroke-width="8"/>
+      <path d="M-28-36v24M0-47v24M28-36v24" stroke="#333" stroke-width="8"/>
+      <text y="118" fill="#111" font-size="28">Almenada</text>
+    </g>
+    <g transform="translate(430 220)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M-48 0c0-48 96-48 96 0v20c0 34-96 34-96 0Z" fill="url(#metal)" stroke="#444" stroke-width="6"/>
+      <text y="118" fill="#111" font-size="28">Ciega</text>
+    </g>
+    <g transform="translate(710 220)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M0-54 54-26v52L0 54-54 26v-52Z" fill="url(#metal)" stroke="#444" stroke-width="6"/>
+      <circle cx="0" cy="0" r="28" fill="#fff" stroke="#333" stroke-width="9"/>
+      <circle cx="0" cy="0" r="19" fill="#1b72e8" opacity=".75"/>
+      <text y="118" fill="#111" font-size="28">Auto bloqueante</text>
+    </g>
+    <g transform="translate(990 220)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <circle cx="0" cy="0" r="53" fill="url(#metal)" stroke="#555" stroke-width="6"/>
+      <circle cx="0" cy="0" r="20" fill="#fff" stroke="#333" stroke-width="8"/>
+      <path d="M-50-20h100M-50 0h100M-50 20h100" stroke="#777" stroke-width="5"/>
+      <text y="118" fill="#111" font-size="28">Cabeza moleteada</text>
+    </g>
+    <g transform="translate(150 555)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M0-54 54-26v52L0 54-54 26v-52Z" fill="url(#metal)" stroke="#444" stroke-width="6"/>
+      <circle cx="0" cy="0" r="24" fill="#fff" stroke="#333" stroke-width="8"/>
+      <text y="118" fill="#111" font-size="28">Hexagonal</text>
+    </g>
+    <g transform="translate(430 555)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <rect x="-48" y="-48" width="96" height="96" rx="8" fill="url(#metal)" stroke="#444" stroke-width="6" transform="rotate(-12)"/>
+      <circle cx="0" cy="0" r="25" fill="#fff" stroke="#333" stroke-width="8"/>
+      <text y="118" fill="#111" font-size="28">Cuadrada</text>
+    </g>
+    <g transform="translate(710 555)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M-14-16C-82-70-94 52-22 25M14-16C82-70 94 52 22 25" fill="url(#metal)" stroke="#555" stroke-width="7"/>
+      <circle cx="0" cy="0" r="28" fill="#fff" stroke="#333" stroke-width="8"/>
+      <text y="118" fill="#111" font-size="28">De mariposa</text>
+    </g>
+    <g transform="translate(990 555)" filter="url(#shadow)">
+      <path d="M0-86 75-43v86L0 86-75 43v-86Z" fill="#fff"/>
+      <path d="M0-50 52-25v50L0 50-52 25v-50Z" fill="url(#metal)" stroke="#444" stroke-width="6"/>
+      <circle cx="0" cy="0" r="24" fill="#fff" stroke="#333" stroke-width="8"/>
+      <path d="M-40-38 40 38" stroke="#fff" stroke-width="14"/>
+      <text y="118" fill="#111" font-size="28">Ranurada</text>
+    </g>
+  </g>
+</svg>

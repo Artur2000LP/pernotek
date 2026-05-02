@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Pernos hexagonales Pernotek</title>
+  <desc id="desc">Catálogo visual de pernos hexagonales en acabados zincado, inoxidable, tropicalizado, galvanizado y acerado.</desc>
+  <defs>
+    <pattern id="plate" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="76" height="76" fill="#1a1a1a"/>
+      <path d="M18 10h40l10 18-10 18H18L8 28Z" fill="#252525" stroke="#353535" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="silver" x1="0" x2="1">
+      <stop offset="0" stop-color="#f7f7f7"/>
+      <stop offset=".42" stop-color="#737373"/>
+      <stop offset=".7" stop-color="#fdfdfd"/>
+      <stop offset="1" stop-color="#9a9a9a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#f6d878"/>
+      <stop offset=".45" stop-color="#9a6b10"/>
+      <stop offset="1" stop-color="#f2c33a"/>
+    </linearGradient>
+    <linearGradient id="blackSteel" x1="0" x2="1">
+      <stop offset="0" stop-color="#090909"/>
+      <stop offset=".48" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".6"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" fill="url(#plate)"/>
+  <rect width="1200" height="820" fill="rgba(0,0,0,.28)"/>
+  <g font-family="Bahnschrift, Arial, sans-serif" font-weight="900" text-anchor="middle">
+    <text x="600" y="94" fill="#fff" font-size="74" letter-spacing="4">PERNOTEK</text>
+    <text x="600" y="152" fill="#f5c400" font-size="48" letter-spacing="2">PERNOS HEXAGONALES</text>
+  </g>
+  <g transform="translate(120 240)" filter="url(#shadow)">
+    <g transform="translate(0 0)">
+      <text x="55" y="-36" fill="#fff" font-family="Bahnschrift, Arial" font-size="27" font-weight="900" text-anchor="middle">ZINCADO</text>
+      <path d="M28 330h82l22 24-22 24H28L6 354Z" fill="url(#silver)" stroke="#111" stroke-width="5"/>
+      <rect x="42" y="60" width="56" height="272" rx="9" fill="url(#silver)" stroke="#111" stroke-width="4"/>
+      <path d="M42 86h56M42 114h56M42 142h56M42 170h56M42 198h56M42 226h56M42 254h56M42 282h56M42 310h56" stroke="#d6edf4" stroke-width="5"/>
+    </g>
+    <g transform="translate(230 -12)">
+      <text x="55" y="-36" fill="#fff" font-family="Bahnschrift, Arial" font-size="27" font-weight="900" text-anchor="middle">INOXIDABLE</text>
+      <path d="M28 342h82l22 24-22 24H28L6 366Z" fill="url(#silver)" stroke="#111" stroke-width="5"/>
+      <rect x="42" y="52" width="56" height="292" rx="9" fill="url(#silver)" stroke="#111" stroke-width="4"/>
+      <path d="M42 82h56M42 112h56M42 142h56M42 172h56M42 202h56M42 232h56M42 262h56M42 292h56M42 322h56" stroke="#eeeeee" stroke-width="5"/>
+    </g>
+    <g transform="translate(460 -28)">
+      <text x="55" y="-36" fill="#fff" font-family="Bahnschrift, Arial" font-size="27" font-weight="900" text-anchor="middle">TROPICALIZADO</text>
+      <path d="M28 358h82l22 24-22 24H28L6 382Z" fill="url(#gold)" stroke="#111" stroke-width="5"/>
+      <rect x="42" y="24" width="56" height="336" rx="9" fill="url(#gold)" stroke="#111" stroke-width="4"/>
+      <path d="M42 54h56M42 86h56M42 118h56M42 150h56M42 182h56M42 214h56M42 246h56M42 278h56M42 310h56M42 342h56" stroke="#ffe38c" stroke-width="5"/>
+    </g>
+    <g transform="translate(690 -10)">
+      <text x="55" y="-36" fill="#fff" font-family="Bahnschrift, Arial" font-size="27" font-weight="900" text-anchor="middle">GALVANIZADO</text>
+      <path d="M28 340h82l22 24-22 24H28L6 364Z" fill="url(#silver)" stroke="#111" stroke-width="5"/>
+      <rect x="42" y="38" width="56" height="304" rx="9" fill="url(#silver)" stroke="#111" stroke-width="4"/>
+      <path d="M42 68h56M42 98h56M42 128h56M42 158h56M42 188h56M42 218h56M42 248h56M42 278h56M42 308h56" stroke="#f4f4f4" stroke-width="5"/>
+    </g>
+    <g transform="translate(920 -38)">
+      <text x="55" y="-36" fill="#fff" font-family="Bahnschrift, Arial" font-size="27" font-weight="900" text-anchor="middle">ACERADO</text>
+      <path d="M28 368h82l22 24-22 24H28L6 392Z" fill="url(#blackSteel)" stroke="#555" stroke-width="5"/>
+      <rect x="42" y="0" width="56" height="370" rx="9" fill="url(#blackSteel)" stroke="#555" stroke-width="4"/>
+      <path d="M42 34h56M42 68h56M42 102h56M42 136h56M42 170h56M42 204h56M42 238h56M42 272h56M42 306h56M42 340h56" stroke="#0f0f0f" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(100 705)" font-family="Bahnschrift, Arial" font-weight="900">
+    <g fill="#f5c400">
+      <path d="M0 0h220v70H0Z"/>
+      <path d="M310 0h220v70H310Z"/>
+      <path d="M620 0h220v70H620Z"/>
+      <path d="M930 0h220v70H930Z"/>
+    </g>
+    <g fill="#141414" font-size="24" text-anchor="middle">
+      <text x="110" y="45">ALTA RESISTENCIA</text>
+      <text x="420" y="45">CALIDAD GARANTIZADA</text>
+      <text x="730" y="45">DURABILIDAD</text>
+      <text x="1040" y="45">TODO PROYECTO</text>
+    </g>
+  </g>
+</svg>

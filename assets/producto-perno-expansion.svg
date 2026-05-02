@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Perno de expansión Pernotek</title>
+  <desc id="desc">Dos pernos de expansión galvanizados para anclaje en concreto.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#f7fdff"/>
+      <stop offset=".4" stop-color="#6f8d95"/>
+      <stop offset=".7" stop-color="#e7f7ff"/>
+      <stop offset="1" stop-color="#4a5a60"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#000" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" fill="#f4f4f4"/>
+  <g opacity=".08" fill="none" stroke="#111" stroke-width="26">
+    <circle cx="600" cy="410" r="265"/>
+    <path d="M600 92v90M600 638v90M318 410h90M792 410h90M402 212l62 62M736 546l62 62M798 212l-62 62M464 546l-62 62"/>
+  </g>
+  <text x="200" y="130" font-family="Impact, Bahnschrift, Arial Black" font-size="72" fill="#222">PERNO EXPANSIÓN</text>
+  <g transform="translate(200 340) rotate(-14)" filter="url(#shadow)">
+    <rect x="170" y="-32" width="500" height="64" rx="16" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M245-32h290M245-12h290M245 8h290M245 28h290" stroke="#d8f2ff" stroke-width="4"/>
+    <path d="M90-40h115v80H90l-58-40Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M30 0-42-34v68Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M650-54 720-34v68l-70 20Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M705-34 760-34 790 0 760 34 705 34Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+  </g>
+  <g transform="translate(310 520) rotate(-14)" filter="url(#shadow)">
+    <rect x="170" y="-34" width="540" height="68" rx="16" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M245-34h320M245-12h320M245 10h320M245 32h320" stroke="#d8f2ff" stroke-width="4"/>
+    <path d="M88-43h120v86H88L26 0Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M22 0-58-38v76Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M690-58 760-34v68l-70 24Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+    <path d="M742-34h66l32 34-32 34h-66Z" fill="url(#metal)" stroke="#333" stroke-width="5"/>
+  </g>
+</svg>

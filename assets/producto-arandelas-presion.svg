@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Arandelas a presión Pernotek</title>
+  <desc id="desc">Arandelas a presión metálicas de distintos tamaños sobre fondo limpio.</desc>
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#eeeeee"/>
+      <stop offset="1" stop-color="#d8d8d8"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#f8f8f8"/>
+      <stop offset=".33" stop-color="#9c9c9c"/>
+      <stop offset=".7" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#777" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <text x="600" y="105" text-anchor="middle" font-family="Impact, Bahnschrift, Arial Black" font-size="76" fill="#9a9a9a">ARANDELAS A PRESIÓN</text>
+  <g filter="url(#shadow)">
+    <g transform="translate(380 350) rotate(-12)">
+      <circle cx="0" cy="0" r="150" fill="none" stroke="url(#metal)" stroke-width="48"/>
+      <circle cx="0" cy="0" r="93" fill="none" stroke="#f8f8f8" stroke-width="10" opacity=".8"/>
+      <path d="M104-105 174-144" stroke="#fff" stroke-width="58"/>
+      <path d="M104-105 174-144" stroke="#777" stroke-width="12"/>
+    </g>
+    <g transform="translate(610 330) rotate(14)">
+      <circle cx="0" cy="0" r="124" fill="none" stroke="url(#metal)" stroke-width="42"/>
+      <circle cx="0" cy="0" r="76" fill="none" stroke="#fff" stroke-width="8" opacity=".75"/>
+      <path d="M84-88 142-120" stroke="#fff" stroke-width="50"/>
+      <path d="M84-88 142-120" stroke="#777" stroke-width="10"/>
+    </g>
+    <g transform="translate(800 385) rotate(10)">
+      <circle cx="0" cy="0" r="102" fill="none" stroke="url(#metal)" stroke-width="36"/>
+      <path d="M70-75 120-105" stroke="#fff" stroke-width="46"/>
+      <path d="M70-75 120-105" stroke="#777" stroke-width="9"/>
+    </g>
+    <g transform="translate(460 570) rotate(8)">
+      <circle cx="0" cy="0" r="88" fill="none" stroke="url(#metal)" stroke-width="32"/>
+      <path d="M56-64 102-95" stroke="#fff" stroke-width="42"/>
+      <path d="M56-64 102-95" stroke="#777" stroke-width="8"/>
+    </g>
+    <g transform="translate(675 585) rotate(-8)">
+      <circle cx="0" cy="0" r="78" fill="none" stroke="url(#metal)" stroke-width="30"/>
+      <path d="M54-56 92-82" stroke="#fff" stroke-width="36"/>
+      <path d="M54-56 92-82" stroke="#777" stroke-width="8"/>
+    </g>
+  </g>
+</svg>

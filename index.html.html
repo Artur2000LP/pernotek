@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pernotek: pernos, tuercas y fijaciones de alta resistencia con entrega rápida y calidad garantizada.">
+  <title>Pernotek | Pernos, tuercas y fijaciones</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --panel-2: #181818;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --steel: #d8d8d8;
+      --steel-dark: #565656;
+      --red: #e10600;
+      --red-2: #8f0000;
+      --line: rgba(255, 255, 255, .12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Bahnschrift, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 75% 5%, rgba(225, 6, 0, .32), transparent 28rem),
+        radial-gradient(circle at 8% 12%, rgba(160, 0, 0, .34), transparent 22rem),
+        linear-gradient(145deg, #030303 0%, #0d0d0d 46%, #050505 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+      background-size: 36px 36px, 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .7), transparent 80%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      overflow: hidden;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(225, 6, 0, .34));
+    }
+
+    .brand-name {
+      font-family: Impact, Bahnschrift, "Arial Black", sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 12px 16px;
+      border: 1px solid rgba(225, 6, 0, .62);
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      color: white;
+      font-weight: 900;
+      box-shadow: 0 10px 28px rgba(225, 6, 0, .22);
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: white;
+      background: rgba(255, 255, 255, .08);
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .mode-toggle:hover {
+      transform: translateY(-1px);
+      border-color: rgba(225, 6, 0, .72);
+      background: rgba(225, 6, 0, .14);
+    }
+
+    .mode-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .explain-note {
+      display: none;
+      margin: 24px 0;
+      padding: 22px;
+      border: 1px solid rgba(245, 196, 0, .55);
+      border-left: 6px solid #f5c400;
+      color: #f6f0d4;
+      background: linear-gradient(145deg, rgba(245, 196, 0, .12), rgba(255, 255, 255, .035));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+    }
+
+    .explain-note strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #f5c400;
+      text-transform: uppercase;
+    }
+
+    .explain-note p {
+      margin: 0;
+      color: #f2f2f2;
+      line-height: 1.62;
+    }
+
+    body.explain-mode .explain-note {
+      display: block;
+    }
+
+    body.explain-mode .mode-toggle {
+      border-color: rgba(245, 196, 0, .72);
+      color: #111;
+      background: #f5c400;
+      box-shadow: 0 10px 28px rgba(245, 196, 0, .2);
+    }
+
+    body.explain-mode section {
+      scroll-margin-top: 102px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 74px);
+      display: grid;
+      align-items: center;
+      padding: 54px 0 32px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 96px;
+      background: linear-gradient(to bottom, transparent, rgba(5, 5, 5, .98));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--steel);
+      font-size: .85rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 4px;
+      background: var(--red);
+      box-shadow: 0 0 20px rgba(225, 6, 0, .8);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-family: Impact, Bahnschrift, "Arial Black", sans-serif;
+      font-size: clamp(4rem, 11vw, 9.4rem);
+      line-height: .82;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-shadow: 0 18px 0 rgba(0, 0, 0, .32);
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      color: #dedede;
+      font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 34px 0 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 20px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      box-shadow: 0 18px 42px rgba(225, 6, 0, .28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 640px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .stat {
+      padding: 18px;
+      background: rgba(12, 12, 12, .88);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      color: white;
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-plate {
+      position: relative;
+      width: min(100%, 560px);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)),
+        #080808;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(225, 6, 0, .12);
+    }
+
+    .logo-plate::before,
+    .logo-plate::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 8px;
+      background: var(--red);
+      box-shadow: 0 0 24px rgba(225, 6, 0, .7);
+    }
+
+    .logo-plate::before {
+      top: -4px;
+      left: 24px;
+    }
+
+    .logo-plate::after {
+      right: 24px;
+      bottom: -4px;
+    }
+
+    .hero-logo {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .floating-bolt {
+      position: absolute;
+      width: 122px;
+      right: 0;
+      bottom: 22px;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .65));
+    }
+
+    .section {
+      position: relative;
+      padding: 88px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-family: Impact, Bahnschrift, "Arial Black", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: .9;
+      text-transform: uppercase;
+    }
+
+    .section-title p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-copy {
+      padding: 32px;
+      border-left: 6px solid var(--red);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+    }
+
+    .about-copy h2 {
+      margin-bottom: 18px;
+      font-family: Impact, Bahnschrift, "Arial Black", sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: .9;
+      text-transform: uppercase;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.06rem;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .about-item {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, .28);
+    }
+
+    .about-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: white;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .about-item span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .category,
+    .product,
+    .contact-panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+    }
+
+    .category {
+      min-height: 220px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .category-icon,
+    .benefit-icon,
+    .contact-icon {
+      width: 54px;
+      height: 54px;
+      color: var(--red);
+    }
+
+    .category h3,
+    .product h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+    }
+
+    .category p,
+    .product p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .benefits-band {
+      border-block: 1px solid rgba(225, 6, 0, .34);
+      background:
+        linear-gradient(90deg, rgba(225, 6, 0, .22), transparent 26%, transparent 74%, rgba(225, 6, 0, .16)),
+        rgba(0, 0, 0, .4);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-inline: 1px solid var(--line);
+    }
+
+    .benefits .explain-note {
+      grid-column: 1 / -1;
+      margin: 0;
+      border-inline: 0;
+      border-top: 0;
+    }
+
+    .benefit {
+      min-height: 150px;
+      padding: 26px 22px;
+      border-right: 1px solid var(--line);
+      display: grid;
+      align-content: center;
+      gap: 12px;
+    }
+
+    .benefit:last-child {
+      border-right: 0;
+    }
+
+    .benefit strong {
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .products,
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .product-visual {
+      height: 235px;
+      background:
+        linear-gradient(135deg, rgba(225, 6, 0, .22), transparent),
+        radial-gradient(circle at center, rgba(255, 255, 255, .11), transparent 45%),
+        #0b0b0b;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .28s ease;
+    }
+
+    .product:hover .product-visual img {
+      transform: scale(1.045);
+    }
+
+    .product-body {
+      padding: 24px;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      color: var(--red);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .quote {
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid rgba(225, 6, 0, .58);
+      color: white;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: rgba(225, 6, 0, .14);
+    }
+
+    .testimonial {
+      min-height: 230px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .testimonial p {
+      margin: 0;
+      color: #e6e6e6;
+      font-size: 1.03rem;
+      line-height: 1.65;
+    }
+
+    .testimonial strong {
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contact {
+      padding-bottom: 104px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-copy h2 {
+      margin-bottom: 18px;
+      font-family: Impact, Bahnschrift, "Arial Black", sans-serif;
+      font-size: clamp(2.7rem, 7vw, 5.8rem);
+      line-height: .88;
+      text-transform: uppercase;
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1.07rem;
+    }
+
+    .contact-panel {
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      min-height: 76px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-row span {
+      display: block;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .contact-row strong {
+      display: block;
+      margin-top: 5px;
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #030303;
+    }
+
+    .footer .shell {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .presentation-strip {
+      display: none;
+      padding: 18px 0;
+      border-top: 1px solid rgba(245, 196, 0, .32);
+      border-bottom: 1px solid rgba(245, 196, 0, .32);
+      color: #111;
+      background: #f5c400;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    body.explain-mode .presentation-strip {
+      display: block;
+    }
+
+    .red {
+      color: var(--red);
+    }
+
+    .icon-stroke {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 940px) {
+      .menu {
+        display: none;
+      }
+
+      .mode-toggle {
+        font-size: .76rem;
+        padding-inline: 11px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        min-height: auto;
+      }
+
+      .categories,
+      .benefits,
+      .products,
+      .testimonials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-title {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .benefit:nth-child(2) {
+        border-right: 0;
+      }
+
+      .benefit:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .nav {
+        min-height: 66px;
+      }
+
+      .nav-right {
+        flex-shrink: 0;
+      }
+
+      .mode-toggle .mode-text {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      h1 {
+        font-size: clamp(3.25rem, 18vw, 5.4rem);
+      }
+
+      .hero-actions,
+      .btn {
+        width: 100%;
+      }
+
+      .mini-stats,
+      .categories,
+      .benefits,
+      .products,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .benefit,
+      .benefit:nth-child(2),
+      .benefit:nth-child(-n+2) {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .benefit:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .floating-bolt {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <nav class="shell nav" aria-label="Principal">
+        <a class="brand" href="#inicio" aria-label="Inicio Pernotek">
+          <img class="brand-mark" src="assets/pernotek-logo.svg" alt="Pernotek">
+          <div class="brand-name">Perno<span>tek</span></div>
+        </a>
+        <div class="nav-right">
+          <div class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#quienes-somos">Quiénes somos</a>
+            <a href="#productos">Productos</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#contacto">Contacto</a>
+            <a href="proceso%20proceso%20de%20laweb.html">Proceso</a>
+            <a href="ho-04.html">HO-04</a>
+            <a class="nav-cta" href="#contacto">Cotizar</a>
+          </div>
+          <button class="mode-toggle" type="button" id="modeToggle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 3a9 9 0 0 0 0 18 9 9 0 0 0 0-18Z"/><path class="icon-stroke" d="M12 7v5l3 3"/></svg>
+            <span class="mode-text">Modo explicación</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="presentation-strip" aria-live="polite">
+      Modo explicación activo: cada bloque muestra por qué se eligió esa parte de la web.
+    </div>
+
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="shell hero-grid">
+          <div>
+            <div class="explain-note">
+              <strong>Explicación del inicio</strong>
+              <p>El inicio muestra de inmediato la marca Pernotek, el rubro y una propuesta de valor. Se eligió un estilo industrial porque el negocio vende pernos, tuercas y fijaciones; por eso usamos negro, rojo y metal para comunicar fuerza, precisión y confianza.</p>
+            </div>
+            <div class="eyebrow">Pernos · Tuercas · Fijaciones</div>
+            <h1 id="hero-title">Perno<span>tek</span></h1>
+            <p class="hero-copy">
+              Suministro industrial de fijaciones de alta resistencia para obras, mantenimiento, maquinaria y proyectos que exigen fuerza, precisión y confianza.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#productos">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M6 6h15l-2 8H8L6 3H3"/><path class="icon-stroke" d="M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+                Ver productos
+              </a>
+              <a class="btn btn-secondary" href="#contacto">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path class="icon-stroke" d="M8 9h8M8 13h5"/></svg>
+                Cotizar ahora
+              </a>
+            </div>
+            <div class="mini-stats" aria-label="Datos principales">
+              <div class="stat"><strong>24h</strong><span>Respuesta rápida</span></div>
+              <div class="stat"><strong>+100</strong><span>Medidas disponibles</span></div>
+              <div class="stat"><strong>100%</strong><span>Enfoque industrial</span></div>
+            </div>
+          </div>
+
+          <div class="hero-media" aria-label="Marca Pernotek">
+            <div class="logo-plate">
+              <img class="hero-logo" src="assets/pernotek-logo.svg" alt="Logo industrial de Pernotek">
+            </div>
+            <svg class="floating-bolt" viewBox="0 0 120 260" aria-hidden="true">
+              <defs>
+                <linearGradient id="boltSteel" x1="0%" x2="100%">
+                  <stop offset="0%" stop-color="#f3f3f3"/>
+                  <stop offset="45%" stop-color="#3e3e3e"/>
+                  <stop offset="100%" stop-color="#d9d9d9"/>
+                </linearGradient>
+              </defs>
+              <path d="M26 11h68l20 24-20 24H26L6 35Z" fill="url(#boltSteel)" stroke="#111" stroke-width="5"/>
+              <path d="M36 60h48l18 134H18Z" fill="#151515" stroke="#bfbfbf" stroke-width="5"/>
+              <path d="M26 85h68M24 108h72M21 132h78M18 156h84M15 180h90" stroke="#eee" stroke-width="5"/>
+              <path d="M12 194h96l10 18-10 18H12L2 212Z" fill="url(#boltSteel)" stroke="#111" stroke-width="5"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quienes-somos" aria-labelledby="about-title">
+        <div class="shell about-grid">
+          <div class="about-copy">
+            <div class="explain-note">
+              <strong>Explicación de quiénes somos</strong>
+              <p>Esta sección responde quién es la empresa y qué problema soluciona. Se redactó para que el visitante entienda que Pernotek no solo vende piezas, también tiene misión, visión y orientación en medidas, grados, acabados y usos.</p>
+            </div>
+            <div class="eyebrow">Quiénes somos</div>
+            <h2 id="about-title">Fijaciones que aseguran tu proyecto</h2>
+            <p>
+              Pernotek atiende a negocios, técnicos y proyectos que necesitan pernos, tuercas, arandelas y anclajes con buena resistencia, variedad de medidas y atención rápida para cotizar sin vueltas.
+            </p>
+            <p>
+              Nuestro enfoque es simple: ayudarte a encontrar la fijación correcta para que compres con confianza, ya sea por lote, reposición o requerimiento especial.
+            </p>
+          </div>
+          <div class="about-list">
+            <div class="about-item">
+              <strong>Asesoría directa</strong>
+              <span>Revisamos medida, acabado, grado y aplicación para recomendar el producto adecuado.</span>
+            </div>
+            <div class="about-item">
+              <strong>Atención para empresas</strong>
+              <span>Cotizaciones por cantidad, abastecimiento recurrente y productos para mantenimiento industrial.</span>
+            </div>
+            <div class="about-item">
+              <strong>Variedad de fijaciones</strong>
+              <span>Pernos hexagonales, tuercas, arandelas, anclajes de expansión y accesorios de sujeción.</span>
+            </div>
+            <div class="about-item">
+              <strong>Misión</strong>
+              <span>Brindar fijaciones de calidad y atención rápida para que negocios, técnicos y proyectos encuentren pernos, tuercas y arandelas adecuados para cada necesidad.</span>
+            </div>
+            <div class="about-item">
+              <strong>Visión</strong>
+              <span>Ser una marca reconocida en Cusco y el sur del Perú por ofrecer soluciones confiables en fijaciones industriales, con variedad, asesoría y compromiso.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="categorias" aria-labelledby="categories-title">
+        <div class="shell">
+          <div class="explain-note">
+            <strong>Explicación de categorías</strong>
+            <p>Las categorías organizan el catálogo para que el usuario encuentre rápido lo que busca. Se eligieron pernos, tuercas, fijaciones y herramientas porque representan una ruta lógica para un negocio de ferretería industrial.</p>
+          </div>
+          <div class="section-title">
+            <h2 id="categories-title">Categorías</h2>
+            <p>Encuentra fijaciones para montaje, reparación, estructuras metálicas, maquinaria y mantenimiento general.</p>
+          </div>
+          <div class="categories">
+            <article class="category">
+              <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M4 6h16l2 3-2 3H4L2 9Z"/><path class="icon-stroke" d="M8 12v8M16 12v8M7 16h10"/></svg>
+              <div>
+                <h3>Pernos</h3>
+                <p>Hexagonales, milimétricos, grado industrial y medidas especiales.</p>
+              </div>
+            </article>
+            <article class="category">
+              <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 3 3 8v8l9 5 9-5V8Z"/><path class="icon-stroke" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>
+              <div>
+                <h3>Tuercas</h3>
+                <p>Tuercas hexagonales, seguridad, presión y soluciones por lote.</p>
+              </div>
+            </article>
+            <article class="category">
+              <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 2v5M12 17v5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M2 12h5M17 12h5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/><circle class="icon-stroke" cx="12" cy="12" r="4"/></svg>
+              <div>
+                <h3>Fijaciones</h3>
+                <p>Anclajes, arandelas, espárragos y elementos de sujeción confiables.</p>
+              </div>
+            </article>
+            <article class="category">
+              <svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="m14 7 3-3 3 3-3 3Z"/><path class="icon-stroke" d="m2 22 8.5-8.5M8 14l2 2M12 6l6 6M16 14l-6-6"/></svg>
+              <div>
+                <h3>Herramientas</h3>
+                <p>Accesorios para instalación, ajuste, montaje y mantenimiento técnico.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefits-band" aria-label="Beneficios Pernotek">
+        <div class="shell benefits">
+          <div class="explain-note">
+            <strong>Explicación de beneficios</strong>
+            <p>Los beneficios resumen por qué comprar en Pernotek: calidad, resistencia, entrega rápida y soluciones confiables. Esta franja sirve como argumento comercial breve antes de mostrar los productos.</p>
+          </div>
+          <div class="benefit">
+            <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path class="icon-stroke" d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+            <strong>Calidad garantizada</strong>
+          </div>
+          <div class="benefit">
+            <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M5 12h14M12 5v14M7 7l10 10M17 7 7 17"/></svg>
+            <strong>Alta resistencia</strong>
+          </div>
+          <div class="benefit">
+            <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M3 7h11v10H3Z"/><path class="icon-stroke" d="M14 10h4l3 3v4h-7Z"/><path class="icon-stroke" d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+            <strong>Entrega rápida</strong>
+          </div>
+          <div class="benefit">
+            <svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 2 2 7l10 5 10-5Z"/><path class="icon-stroke" d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <strong>Soluciones confiables</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="productos" aria-labelledby="products-title">
+        <div class="shell">
+          <div class="explain-note">
+            <strong>Explicación de productos</strong>
+            <p>Los productos usan imágenes estilo catálogo basadas en las referencias: pernos hexagonales, tuercas, arandelas, anclajes y fijaciones. Cada tarjeta tiene descripción corta y botón de cotización para orientar la venta por WhatsApp.</p>
+          </div>
+          <div class="section-title">
+            <h2 id="products-title">Productos</h2>
+            <p>Selección lista para cotizar. Personaliza medidas, cantidades y especificaciones según tu proyecto.</p>
+          </div>
+          <div class="products">
+            <article class="product">
+              <div class="product-visual">
+                <img src="assets/producto-pernos-hexagonales.svg" alt="Pernos hexagonales en diferentes acabados">
+              </div>
+              <div class="product-body">
+                <h3>Pernos hexagonales</h3>
+                <p>Zincado, inoxidable, tropicalizado, galvanizado y acerado para uso industrial.</p>
+                <div class="product-meta">
+                  <span class="tag">Grados 2, 5.8, 8.8, 10.9</span>
+                  <a class="quote" href="#contacto">Cotizar</a>
+                </div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-visual">
+                <img src="assets/producto-tuercas.svg" alt="Tipos de tuercas industriales">
+              </div>
+              <div class="product-body">
+                <h3>Tuercas</h3>
+                <p>Hexagonales, ciegas, autoblocantes, moleteadas, mariposa y ranuradas.</p>
+                <div class="product-meta">
+                  <span class="tag">Varias medidas</span>
+                  <a class="quote" href="#contacto">Cotizar</a>
+                </div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-visual">
+                <img src="assets/producto-arandelas-presion.svg" alt="Arandelas a presión metálicas">
+              </div>
+              <div class="product-body">
+                <h3>Arandelas a presión</h3>
+                <p>Mayor seguridad de ajuste para ensamblajes expuestos a vibración o movimiento.</p>
+                <div class="product-meta">
+                  <span class="tag">Sujeción segura</span>
+                  <a class="quote" href="#contacto">Cotizar</a>
+                </div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-visual">
+                <img src="assets/producto-perno-expansion.svg" alt="Pernos de expansión galvanizados">
+              </div>
+              <div class="product-body">
+                <h3>Perno de expansión</h3>
+                <p>Anclaje para concreto, estructuras, soportes, instalaciones y fijación pesada.</p>
+                <div class="product-meta">
+                  <span class="tag">Anclaje industrial</span>
+                  <a class="quote" href="#contacto">Cotizar</a>
+                </div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="product-visual">
+                <img src="assets/producto-arandelas-planas.svg" alt="Arandelas planas metálicas">
+              </div>
+              <div class="product-body">
+                <h3>Arandelas planas</h3>
+                <p>Distribuyen presión, protegen superficies y mejoran el ajuste de pernos y tuercas.</p>
+                <div class="product-meta">
+                  <span class="tag">Por lote</span>
+                  <a class="quote" href="#contacto">Cotizar</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="testimonios" aria-labelledby="testimonials-title">
+        <div class="shell">
+          <div class="explain-note">
+            <strong>Explicación de testimonios</strong>
+            <p>Los testimonios aportan confianza social. Aunque son textos modelo, muestran cómo se verían opiniones de clientes reales y ayudan a que la página parezca más completa y creíble.</p>
+          </div>
+          <div class="section-title">
+            <h2 id="testimonials-title">Testimonios</h2>
+            <p>Opiniones modelo para mostrar confianza comercial. Puedes reemplazarlas por clientes reales cuando los tengas listos.</p>
+          </div>
+          <div class="testimonials">
+            <article class="testimonial">
+              <p>“Nos ayudaron a encontrar el perno correcto para mantenimiento de maquinaria. La cotización fue rápida y clara.”</p>
+              <div><strong>Cliente industrial</strong><span>Mantenimiento y reparación</span></div>
+            </article>
+            <article class="testimonial">
+              <p>“Pedimos tuercas y arandelas por lote. La atención fue directa y nos orientaron con las medidas.”</p>
+              <div><strong>Ferretería aliada</strong><span>Abastecimiento comercial</span></div>
+            </article>
+            <article class="testimonial">
+              <p>“Buena variedad de fijaciones para obra. El contacto por WhatsApp hace más sencilla la compra.”</p>
+              <div><strong>Proyecto de construcción</strong><span>Anclajes y fijaciones</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contacto" aria-labelledby="contact-title">
+        <div class="shell contact-wrap">
+          <div class="contact-copy">
+            <div class="explain-note">
+              <strong>Explicación del contacto</strong>
+              <p>El contacto se diseñó para convertir visitas en consultas. El botón dirige a WhatsApp con el número +51 930 132 898, porque es el canal más rápido para pedir medidas, cantidades y cotizaciones.</p>
+            </div>
+            <div class="eyebrow">Atención comercial</div>
+            <h2 id="contact-title">Cotiza con Pernotek</h2>
+            <p>
+              Envíanos la medida, cantidad y tipo de fijación que necesitas. Te ayudamos a elegir la opción correcta para que tu compra llegue con fuerza y precisión.
+            </p>
+            <a class="btn btn-primary" href="https://wa.me/51930132898" target="_blank" rel="noreferrer">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path class="icon-stroke" d="M9 8.5c.5 3 2.4 4.8 5.5 5.5"/></svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+          <div class="contact-panel">
+            <div class="contact-row">
+              <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>
+              <div><span>WhatsApp</span><strong>+51 930 132 898</strong></div>
+            </div>
+            <div class="contact-row">
+              <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M4 4h16v16H4Z"/><path class="icon-stroke" d="m4 7 8 6 8-6"/></svg>
+              <div><span>Correo</span><strong>ventas@pernotek.com</strong></div>
+            </div>
+            <div class="contact-row">
+              <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="icon-stroke" d="M12 21s7-5.1 7-12a7 7 0 1 0-14 0c0 6.9 7 12 7 12Z"/><circle class="icon-stroke" cx="12" cy="9" r="2.5"/></svg>
+              <div><span>Ubicación</span><strong>Cusco, Perú</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell">
+        <span>Pernotek · Fuerza, precisión y confianza.</span>
+        <span>Landing HTML estática</span>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const modeToggle = document.querySelector("#modeToggle");
+    const modeText = modeToggle.querySelector(".mode-text");
+
+    modeToggle.addEventListener("click", () => {
+      const isExplainMode = document.body.classList.toggle("explain-mode");
+      modeToggle.setAttribute("aria-pressed", String(isExplainMode));
+      modeText.textContent = isExplainMode ? "Modo web" : "Modo explicación";
+    });
+  </script>
+</body>
+</html>
